@@ -1,3 +1,8 @@
+type Pizza = {
+  name: string;
+  price: number;
+};
+
 const menu = [
   { name: "Margherita", price: 8 },
   { name: "Pepproni", price: 8 },
@@ -9,11 +14,11 @@ let cashInRegister = 100;
 const orderQueue = [];
 let nextOrderId: number = 1;
 
-function addNewPizza(pizzaObj) {
+function addNewPizza(pizzaObj: Pizza) {
   menu.push(pizzaObj);
 }
 
-function placeOrder(pizzaName) {
+function placeOrder(pizzaName: string) {
   const selectedPizza = menu.find((pizza) => pizza.name === pizzaName);
   if (!selectedPizza) {
     return;
@@ -34,9 +39,9 @@ function completeOrder(orderId: number) {
   return order;
 }
 
-addNewPizza({ name: "Bean and Capsicum Pizza", cost: 12 });
-addNewPizza({ name: "Quick Tomato Pizza", cost: 12 });
-addNewPizza({ name: "Zucchini flower and taleggio pizza", cost: 11 });
+addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
+addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
+addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
 
 placeOrder("Zucchini flower and taleggio pizza");
 completeOrder(2);

@@ -16,3 +16,26 @@ let myName:string = "Bob";
 
 ### custom types
 primative types--string,number,boolean
+
+//custom types
+type Food = string;
+let dinner: Food = "pizza";
+
+// helpful when creating objects
+
+type Person = {
+  name: string;
+  age: number;
+  isStudent: boolean;
+};
+
+let person1: Person = {
+  name: "jon",
+  age: 46,
+  isStudent: false,
+};
+let person2: Person = {
+  name: "jil",
+  age: 56,
+  isstudent: true, //shows error
+};
