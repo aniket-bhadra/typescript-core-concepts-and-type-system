@@ -15,16 +15,15 @@ function addNewPizza(pizzaObj) {
 
 function placeOrder(pizzaName) {
   const selectedPizza = menu.find((pizza) => pizza.name === pizzaName);
-  if (!selectedPizza) {
-    cashInRegister += selectedPizza.price;
-    const newOrder = {
-      id: nextOrderId++,
-      pizza: selectedPizza,
-      status: "ordered",
-    };
-    orderQueue.push(newOrder);
-    return newOrder;
-  } else return "pizza does not exist";
+
+  cashInRegister += selectedPizza.price;
+  const newOrder = {
+    id: nextOrderId++,
+    pizza: selectedPizza,
+    status: "ordered",
+  };
+  orderQueue.push(newOrder);
+  return newOrder;
 }
 
 function completeOrder(orderId) {
@@ -38,8 +37,8 @@ addNewPizza({ name: "Quick Tomato Pizza", cost: 12 });
 addNewPizza({ name: "Zucchini flower and taleggio pizza", cost: 11 });
 
 placeOrder("Zucchini flower and taleggio pizza");
-completeOrder("1")
+completeOrder("1");
 
-console.log("Menu ", menu)
-console.log("Cash in register ", cashInRegister)
-console.log("Order queue ", orderQueue)
+console.log("Menu ", menu);
+console.log("Cash in register ", cashInRegister);
+console.log("Order queue ", orderQueue);

@@ -1,2 +1,5 @@
-console.log("this is typescript");
-console.log("this is typescript2");
+// manaully giving type
+let myName: string = "Bob";
+
+let numberOfWheels: number = 4;
+let isStudent: boolean = false
