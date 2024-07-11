@@ -39,3 +39,14 @@ let person2: Person = {
   age: 56,
   isstudent: true, //shows error
 };
+
+
+### optinal property
+decide carefully,since it reduces type safety
+
+type Person = {
+  name: string;
+  age: number;
+  isStudent: boolean;
+  address?: Address; //optional property
+};
