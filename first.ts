@@ -72,17 +72,52 @@ let dinner: Food = "pizza";
 // };
 
 //optional properties
-type Address = {
-  street: string;
-  city: string;
-  country: string;
-};
+// type Address = {
+//   street: string;
+//   city: string;
+//   country: string;
+// };
+
+// type Person = {
+//   name: string;
+//   age: number;
+//   isStudent: boolean;
+//   address?: Address; //optional property
+// };
+
+// let person1: Person = {
+//   name: "jon",
+//   age: 46,
+//   isStudent: false,
+// };
+// let person2: Person = {
+//   name: "jil",
+//   age: 56,
+//   isStudent: true,
+//   address: {
+//     street: "any street",
+//     city: "any city",
+//     country: "AUS",
+//   },
+// };
+// //!!!!!!!!!!!!!!!!!!! optional properites inside an function parameter needs to learn
+// function displayInfo(person) {
+//   console.log(`${person.name} lives at ${person.address?.street}`);
+// }
+
+// displayInfo(person1);
+
+//typing arrays
+let ages: number[] = [22, 55, 66];
+// ages.push(true) //shows error
+
+//when we dealing with primitive data types or array of primitative data types, we dont need to manully give type, we let Ts do its job & we will get same benefits.
+//for custom types------adds types explicty --best practice
 
 type Person = {
   name: string;
   age: number;
   isStudent: boolean;
-  address?: Address; //optional property
 };
 
 let person1: Person = {
@@ -94,15 +129,11 @@ let person2: Person = {
   name: "jil",
   age: 56,
   isStudent: true,
-  address: {
-    street: "any street",
-    city: "any city",
-    country: "AUS",
-  },
 };
-//!!!!!!!!!!!!!!!!!!! optional properites inside an function parameter needs to learn
-function displayInfo(person) {
-  console.log(`${person.name} lives at ${person.address?.street}`);
-}
 
-displayInfo(person1);
+// let people: Person[] = [person1, person2];
+
+//!!!!!! learned later----------> another syntax for same purpose--
+let people: Array<Person> = [person1, person2];
+
+
