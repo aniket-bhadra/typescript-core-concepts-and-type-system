@@ -1,8 +1,23 @@
-### execute ts file
-tsc fileName.ts---> compile ts file into js file
+# execute ts file
+whenever you write TypeScript, it will always be transpiled to JavaScript to be executable in environments like browsers or Node.js. it extends JavaScript by adding static types and other features.
 
-then run the js file as we do--
-node fileName.js
+tsc --init ----------->generates a tsconfig.json file with default settings. You can then modify it as needed.
+
+tsc       -------------->This will compile all .ts files included in the tsconfig.json configuration.   compile ts file into js file
+
+node dist/filename.js
+___
+
+
+# tsconfig.json file important properties meaning
+
+- `"target": "es2016"`: The transpiled JavaScript will use ES2016 features.
+- `"module": "commonjs"`: The transpiled JavaScript will use the CommonJS module system (`require` and `module.exports`), compatible with Node.js.You can also use other module systems (like "es6", "amd", etc.) by changing the "module" setting.
+- `"outDir": "./dist"`: The transpiled JavaScript files will be output to the `./dist` directory.
+- `"include": ["*.ts"]`: Only the TypeScript files matching the pattern *.ts in the root directory will be included in the compilation.
+              `["**/*.ts"]`: This pattern will match all .ts files in the root directory and any subdirectories, ensuring they are included in the compilation.
+
+___
 
 #### automatic compilation to js file, whenever spot any changes in ts file
 tsc fileName.ts --watch

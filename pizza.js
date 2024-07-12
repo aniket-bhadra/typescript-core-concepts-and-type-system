@@ -1,22 +1,23 @@
-var menu = [
+"use strict";
+const menu = [
     { name: "Margherita", price: 8 },
     { name: "Pepproni", price: 8 },
     { name: "Veggie", price: 8 },
     { name: "Cheeseburst", price: 8 },
 ];
-var cashInRegister = 100;
-var orderQueue = [];
-var nextOrderId = 1;
+let cashInRegister = 100;
+const orderQueue = [];
+let nextOrderId = 1;
 function addNewPizza(pizzaObj) {
     menu.push(pizzaObj);
 }
 function placeOrder(pizzaName) {
-    var selectedPizza = menu.find(function (pizza) { return pizza.name === pizzaName; });
+    const selectedPizza = menu.find((pizza) => pizza.name === pizzaName);
     if (!selectedPizza) {
         return;
     }
     cashInRegister += selectedPizza.price;
-    var newOrder = {
+    const newOrder = {
         id: nextOrderId++,
         pizza: selectedPizza,
         status: "ordered",
@@ -25,13 +26,15 @@ function placeOrder(pizzaName) {
     return newOrder;
 }
 function completeOrder(orderId) {
-    var order = orderQueue.find(function (order) { return order.id === orderId; });
+    const order = orderQueue.find((order) => order.id === orderId);
+    if (!order)
+        return;
     order.status = "completed";
     return order;
 }
-addNewPizza({ name: "Bean and Capsicum Pizza", cost: 12 });
-addNewPizza({ name: "Quick Tomato Pizza", cost: 12 });
-addNewPizza({ name: "Zucchini flower and taleggio pizza", cost: 11 });
+addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
+addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
+addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
 placeOrder("Zucchini flower and taleggio pizza");
 completeOrder(2);
 console.log("Menu ", menu);

@@ -21,7 +21,7 @@ let dinner: Food = "pizza";
 // let person2: Person = {
 //   name: "jil",
 //   age: 56,
-//   isStudent: true,
+//   isstudent: true,  //shows error
 // };
 
 //nested object types
@@ -102,7 +102,7 @@ let dinner: Food = "pizza";
 // };
 // //!!!!!!!!!!!!!!!!!!! optional properites inside an function parameter needs to learn
 // function displayInfo(person) {
-//   console.log(`${person.name} lives at ${person.address?.street}`);
+//   console.log(`${person.name} lives at ${person.address?.street}`); //!!!!!error
 // }
 
 // displayInfo(person1);

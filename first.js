@@ -1,22 +1,110 @@
+"use strict";
 // manaully giving type
-var myName = "Bob";
-var dinner = "pizza";
-var person1 = {
+let myName = "Bob";
+let dinner = "pizza";
+// helpful when creating objects
+// type Person = {
+//   name: string;
+//   age: number;
+//   isStudent: boolean;
+// };
+// let person1: Person = {
+//   name: "jon",
+//   age: 46,
+//   isStudent: false,
+// };
+// let person2: Person = {
+//   name: "jil",
+//   age: 56,
+//   isstudent: true,  //shows error
+// };
+//nested object types
+// type Person = {
+//   name: string;
+//   age: number;
+//   isStudent: boolean;
+//   address: {
+//     street: string;
+//     city: string;
+//     country: string;
+//   };
+// };
+//another way of defining nested object types
+// type Address = {
+//   street: string;
+//   city: string;
+//   country: string;
+// };
+// type Person = {
+//   name: string;
+//   age: number;
+//   isStudent: boolean;
+//   address: Address;
+// };
+// let person1: Person = {
+//   name: "jon",
+//   age: 46,
+//   isStudent: false,
+//   address: {
+//     street: "any street",
+//     city: "any city",
+//     country: "AUS",
+//   },
+// };
+// let person2: Person = {
+//   name: "jil",
+//   age: 56,
+//   isStudent: true,
+//   address: {
+//     street: "any street",
+//     city: "any city",
+//     country: "AUS",
+//   },
+// };
+//optional properties
+// type Address = {
+//   street: string;
+//   city: string;
+//   country: string;
+// };
+// type Person = {
+//   name: string;
+//   age: number;
+//   isStudent: boolean;
+//   address?: Address; //optional property
+// };
+// let person1: Person = {
+//   name: "jon",
+//   age: 46,
+//   isStudent: false,
+// };
+// let person2: Person = {
+//   name: "jil",
+//   age: 56,
+//   isStudent: true,
+//   address: {
+//     street: "any street",
+//     city: "any city",
+//     country: "AUS",
+//   },
+// };
+// //!!!!!!!!!!!!!!!!!!! optional properites inside an function parameter needs to learn
+// function displayInfo(person) {
+//   console.log(`${person.name} lives at ${person.address?.street}`); //!!!!!error
+// }
+// displayInfo(person1);
+//typing arrays
+let ages = [22, 55, 66];
+let person1 = {
     name: "jon",
     age: 46,
     isStudent: false,
 };
-var person2 = {
+let person2 = {
     name: "jil",
     age: 56,
     isStudent: true,
-    address: {
-        street: "any street",
-        city: "any city",
-        country: "AUS",
-    },
 };
-function displayInfo(person) {
-    console.log("".concat(person.name, " lives at ").concat(person === null || person === void 0 ? void 0 : person.address));
-}
-displayInfo(person1);
+// let people: Person[] = [person1, person2];
+//!!!!!! learned later----------> another syntax for same purpose--
+let people = [person1, person2];

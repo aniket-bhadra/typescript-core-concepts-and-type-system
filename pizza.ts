@@ -17,7 +17,7 @@ const menu = [
 ];
 
 let cashInRegister = 100;
-const orderQueue = [];
+const orderQueue: Order[] = [];
 let nextOrderId: number = 1;
 
 function addNewPizza(pizzaObj: Pizza) {
@@ -41,6 +41,7 @@ function placeOrder(pizzaName: string) {
 
 function completeOrder(orderId: number) {
   const order = orderQueue.find((order) => order.id === orderId);
+  if (!order) return;
   order.status = "completed";
   return order;
 }
