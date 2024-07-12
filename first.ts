@@ -136,4 +136,21 @@ let person2: Person = {
 //!!!!!! learned later----------> another syntax for same purpose--
 let people: Array<Person> = [person1, person2];
 
+// unions
+
+// type UserRole = "guest" | "admin" | "user";
+
+// let user1: UserRole = "member"; //shows error, can be assigned only values from that list.
+
+// type Customer = {
+//   name: string;
+//   roll: "user" | "seller";
+// };
+
+// const customer1:Customer = {
+//   name: "ari",
+//   roll: "buyer" //shows error, can be assigned only values from that list.
+
+// }
+
 

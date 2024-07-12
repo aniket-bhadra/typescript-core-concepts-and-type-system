@@ -22,8 +22,14 @@ ___
 #### automatic compilation to js file, whenever spot any changes in ts file
 tsc fileName.ts --watch
 
-### key pointers
-ts is superset of js, so any code in js is legimate in ts too.
+# key pointers
+In TypeScript, if a type is not manually given, TypeScript figures out the type by itself. and Ensuring that assigned values match the specified or figured-out types is very important to avoid errors in TypeScript.
+
+#### Since TypeScript eventually compiles to JavaScript, and JavaScript is easier to write, why should we use TypeScript instead?
+
+- **Error Detection:** TypeScript catches errors at compile time, reducing bugs in your final code.
+- **Readable Code:** TypeScript’s explicit type annotations make the code easier to understand and maintain.
+- **Scalability:** TypeScript’s strong typing system helps manage large codebases more effectively.
 
 ### manaully giving type
 let myName:string = "Bob";

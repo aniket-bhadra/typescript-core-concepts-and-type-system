@@ -1,4 +1,5 @@
 type Pizza = {
+  id: number;
   name: string;
   price: number;
 };
@@ -6,14 +7,14 @@ type Pizza = {
 type Order = {
   id: number;
   pizza: Pizza;
-  status: string;
+  status: "ordered" | "completed";
 };
 
-const menu = [
-  { name: "Margherita", price: 8 },
-  { name: "Pepproni", price: 8 },
-  { name: "Veggie", price: 8 },
-  { name: "Cheeseburst", price: 8 },
+const menu: Pizza[] = [
+  { id: 1, name: "Margherita", price: 8 },
+  { id: 2, name: "Pepproni", price: 8 },
+  { id: 3, name: "Veggie", price: 8 },
+  { id: 4, name: "Cheeseburst", price: 8 },
 ];
 
 let cashInRegister = 100;
@@ -30,7 +31,7 @@ function placeOrder(pizzaName: string) {
     return;
   }
   cashInRegister += selectedPizza.price;
-  const newOrder = {
+  const newOrder: Order = {
     id: nextOrderId++,
     pizza: selectedPizza,
     status: "ordered",
@@ -46,12 +47,12 @@ function completeOrder(orderId: number) {
   return order;
 }
 
-addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
-addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
-addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
+addNewPizza({ id:5, name: "Bean and Capsicum Pizza", price: 12 });
+addNewPizza({ id:6, name: "Quick Tomato Pizza", price: 12 });
+addNewPizza({ id:7, name: "Zucchini flower and taleggio pizza", price: 11 });
 
 placeOrder("Zucchini flower and taleggio pizza");
-completeOrder(2);
+completeOrder(1);
 
 console.log("Menu ", menu);
 console.log("Cash in register ", cashInRegister);
