@@ -31,6 +31,51 @@ In TypeScript, if a type is not manually given, TypeScript figures out the type 
 - **Readable Code:** TypeScript’s explicit type annotations make the code easier to understand and maintain.
 - **Scalability:** TypeScript’s strong typing system helps manage large codebases more effectively.
 
+#### purpose
+TypeScript is primarily designed to catch errors developers might make, such as incorrect variable types or method signatures. However, once compiled to JavaScript, it behaves like regular JavaScript at runtime. TypeScript cannot prevent runtime errors caused by invalid user input after compilation. For example, if a user provides an incorrect input type (like an array instead of a string), you need to handle such cases separately in your code. From a user's perspective, whether the code was written in TypeScript or JavaScript does not matter. 
+TypeScript is a tool for developers to write safer and more maintainable code, but it doesn't prevent all runtime errors. Proper input validation and error handling are still necessary. Although TypeScript can warn you about potential issues during development, such as accessing properties on an undefined object, it cannot completely prevent all runtime errors because it doesn't execute the code; it only analyzes it based on types.
+
+#### user vs developer
+
+function getPizzaDetail(pizzaIdentifier: string | number) {
+  if (typeof pizzaIdentifier === "string") {
+    const selectedPizzaByName = menu.find(
+      (pizza) =>
+        pizza.name.toLocaleLowerCase() === pizzaIdentifier.toLocaleLowerCase()
+    );
+    return selectedPizzaByName;
+  } else  {
+    const selectedPizzaById = menu.find(
+      (pizza) => pizza.id === pizzaIdentifier
+    );
+
+    return selectedPizzaById;
+  } 
+}
+
+so in this function call as developer i can only give string/number, but when this ts file compile to js, then if an user/ other developer gives an true as an input in that js file,that js file will not give this kind of protection, and Ts will also not help there, so we have to handle that separtly---
+
+function getPizzaDetail(pizzaIdentifier: string | number) {
+  if (typeof pizzaIdentifier === "string") {
+    const selectedPizzaByName = menu.find(
+      (pizza) =>
+        pizza.name.toLocaleLowerCase() === pizzaIdentifier.toLocaleLowerCase()
+    );
+    return selectedPizzaByName;
+  } else if (typeof pizzaIdentifier === "number") {
+    const selectedPizzaById = menu.find(
+      (pizza) => pizza.id === pizzaIdentifier
+    );
+
+    return selectedPizzaById;
+  } else {
+    throw new TypeError(
+      `parameter ${pizzaIdentifier} must be string or number`
+    );
+  }
+}
+
+now this function solved all types of scenarios, for developer/ user both. 
 ### manaully giving type
 let myName:string = "Bob";
     varible:lowercase datatype
@@ -71,3 +116,11 @@ type Person = {
   isStudent: boolean;
   address?: Address; //optional property
 };
+
+#### function return types
+function fetchUserDetails(username: string): User {
+  const user = users.find((user) => user.username === username);
+  if (!user) throw new Error(`${username} not found`);
+  return user;
+}
+

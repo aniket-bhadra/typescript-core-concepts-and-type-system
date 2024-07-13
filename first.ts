@@ -153,4 +153,54 @@ let people: Array<Person> = [person1, person2];
 
 // }
 
+//type narrowing
+// when we writting an funciton, we dont neccessarily know what datatype of the function parameter is, Ts expect us to narrow down the type & handle each usecase
 
+// function getPizzaDetails(pizzaIdentifier: string | number) {
+//   if (typeof pizzaIdentifier === "string") {
+//     const selectedPizzaByName = menu.find(
+//       (pizza) =>
+//         pizza.name.toLocaleLowerCase() === pizzaIdentifier.toLocaleLowerCase()
+//     );
+//     return selectedPizzaByName;
+//   } else {
+//Ts assumes inside here, the type will e number so the error is shwoing---
+//     const selectedPizzaById = menu.find(
+//       (pizza) => pizza.id === pizzaIdentifier.toLocaleLowerCase() //error: toLocaleLowerCase() does not exist on type number
+//     );
+
+//     return selectedPizzaById;
+//   }
+// }
+
+type UserRoles = "admin" | "member" | "guest";
+
+type User = {
+  username: string;
+  roll: UserRoles;
+};
+
+const users: User[] = [
+  { username: "jon_doe", roll: "member" },
+  { username: "bob_watson", roll: "admin" },
+  { username: "angle_roy", roll: "guest" },
+];
+
+//// function return types
+function fetchUserDetails(username: string): User {
+  const user = users.find((user) => user.username === username);
+  if (!user) throw new Error(`${username} not found`);
+  return user;
+}
+//Ts-specfic types:
+//void
+
+// In TypeScript, a function with a void return type can return undefined or have no return statement.
+function addNewPizzas(pizzaObj: Pizza): void {
+  menu.push(pizzaObj);
+}
+
+//any
+let value: any = 5; //turns of typescript checking, if any time we want to temporarily get rid warning of Ts, then use it.but better not use it.if you have value where you dont know the type of it, use another Ts specfic type--unknown-------!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!needs to learn
+value = "jjj";
+value.toLowerCase();

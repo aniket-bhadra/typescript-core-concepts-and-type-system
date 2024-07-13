@@ -108,3 +108,25 @@ let person2 = {
 // let people: Person[] = [person1, person2];
 //!!!!!! learned later----------> another syntax for same purpose--
 let people = [person1, person2];
+const users = [
+    { username: "jon_doe", roll: "member" },
+    { username: "bob_watson", roll: "admin" },
+    { username: "angle_roy", roll: "guest" },
+];
+//// function return types
+function fetchUserDetails(username) {
+    const user = users.find((user) => user.username === username);
+    if (!user)
+        throw new Error(`${username} not found`);
+    return user;
+}
+//Ts-specfic types:
+//void
+// In TypeScript, a function with a void return type can return undefined or have no return statement.
+function addNewPizzas(pizzaObj) {
+    menu.push(pizzaObj);
+}
+//any
+let value = 5; //turns of typescript checking, if any time we want to temporarily get rid warning of Ts, then use it.but better not use it.if you have value where you dont know the type of it, use another Ts specfic type--unknown-------!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!needs to learn
+value = "jjj";
+value.toLowerCase();

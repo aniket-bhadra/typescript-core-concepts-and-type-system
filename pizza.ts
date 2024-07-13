@@ -9,23 +9,23 @@ type Order = {
   pizza: Pizza;
   status: "ordered" | "completed";
 };
-
-const menu: Pizza[] = [
-  { id: 1, name: "Margherita", price: 8 },
-  { id: 2, name: "Pepproni", price: 8 },
-  { id: 3, name: "Veggie", price: 8 },
-  { id: 4, name: "Cheeseburst", price: 8 },
-];
-
 let cashInRegister = 100;
 const orderQueue: Order[] = [];
 let nextOrderId: number = 1;
+let nextPizzaId: number = 1;
 
-function addNewPizza(pizzaObj: Pizza) {
+const menu: Pizza[] = [
+  { id: nextPizzaId++, name: "Margherita", price: 8 },
+  { id: nextPizzaId++, name: "Pepproni", price: 8 },
+  { id: nextPizzaId++, name: "Veggie", price: 8 },
+  { id: nextPizzaId++, name: "Cheeseburst", price: 8 },
+];
+
+function addNewPizza(pizzaObj: Pizza): void {
   menu.push(pizzaObj);
 }
 
-function placeOrder(pizzaName: string) {
+function placeOrder(pizzaName: string): Order | undefined {
   const selectedPizza = menu.find((pizza) => pizza.name === pizzaName);
   if (!selectedPizza) {
     return;
@@ -40,20 +40,52 @@ function placeOrder(pizzaName: string) {
   return newOrder;
 }
 
-function completeOrder(orderId: number) {
+function completeOrder(orderId: number): Order | undefined {
   const order = orderQueue.find((order) => order.id === orderId);
   if (!order) return;
   order.status = "completed";
   return order;
 }
 
-addNewPizza({ id:5, name: "Bean and Capsicum Pizza", price: 12 });
-addNewPizza({ id:6, name: "Quick Tomato Pizza", price: 12 });
-addNewPizza({ id:7, name: "Zucchini flower and taleggio pizza", price: 11 });
+function getPizzaDetail(pizzaIdentifier: string | number): Pizza | undefined {
+  if (typeof pizzaIdentifier === "string") {
+    const selectedPizzaByName = menu.find(
+      (pizza) =>
+        pizza.name.toLocaleLowerCase() === pizzaIdentifier.toLocaleLowerCase()
+    );
+    if (!selectedPizzaByName) {
+      // throw new Error(`piza nam not fun`);
+      return;
+    }
+    return selectedPizzaByName;
+  } else if (typeof pizzaIdentifier === "number") {
+    const selectedPizzaById = menu.find(
+      (pizza) => pizza.id === pizzaIdentifier
+    );
+    // if (!selectedPizzaById) {
+    //   throw new Error(`piza nam not fun`);
+    // }
+    return selectedPizzaById;
+  } else {
+    throw new TypeError(
+      `parameter ${pizzaIdentifier} must be string or number`
+    );
+  }
+}
+
+console.log(getPizzaDetail(56));
+
+addNewPizza({ id: nextPizzaId++, name: "Bean and Capsicum Pizza", price: 12 });
+addNewPizza({ id: nextPizzaId++, name: "Quick Tomato Pizza", price: 12 });
+addNewPizza({
+  id: nextPizzaId++,
+  name: "Zucchini flower and taleggio pizza",
+  price: 11,
+});
 
 placeOrder("Zucchini flower and taleggio pizza");
 completeOrder(1);
 
 console.log("Menu ", menu);
-console.log("Cash in register ", cashInRegister);
-console.log("Order queue ", orderQueue);
+// console.log("Cash in register ", cashInRegister);
+// console.log("Order queue ", orderQueue);

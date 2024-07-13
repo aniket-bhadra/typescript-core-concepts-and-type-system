@@ -1,13 +1,14 @@
 "use strict";
-const menu = [
-    { name: "Margherita", price: 8 },
-    { name: "Pepproni", price: 8 },
-    { name: "Veggie", price: 8 },
-    { name: "Cheeseburst", price: 8 },
-];
 let cashInRegister = 100;
 const orderQueue = [];
 let nextOrderId = 1;
+let nextPizzaId = 1;
+const menu = [
+    { id: nextPizzaId++, name: "Margherita", price: 8 },
+    { id: nextPizzaId++, name: "Pepproni", price: 8 },
+    { id: nextPizzaId++, name: "Veggie", price: 8 },
+    { id: nextPizzaId++, name: "Cheeseburst", price: 8 },
+];
 function addNewPizza(pizzaObj) {
     menu.push(pizzaObj);
 }
@@ -32,11 +33,36 @@ function completeOrder(orderId) {
     order.status = "completed";
     return order;
 }
-addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
-addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
-addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
+function getPizzaDetail(pizzaIdentifier) {
+    if (typeof pizzaIdentifier === "string") {
+        const selectedPizzaByName = menu.find((pizza) => pizza.name.toLocaleLowerCase() === pizzaIdentifier.toLocaleLowerCase());
+        if (!selectedPizzaByName) {
+            // throw new Error(`piza nam not fun`);
+            return;
+        }
+        return selectedPizzaByName;
+    }
+    else if (typeof pizzaIdentifier === "number") {
+        const selectedPizzaById = menu.find((pizza) => pizza.id === pizzaIdentifier);
+        // if (!selectedPizzaById) {
+        //   throw new Error(`piza nam not fun`);
+        // }
+        return selectedPizzaById;
+    }
+    else {
+        throw new TypeError(`parameter ${pizzaIdentifier} must be string or number`);
+    }
+}
+console.log(getPizzaDetail(56));
+addNewPizza({ id: nextPizzaId++, name: "Bean and Capsicum Pizza", price: 12 });
+addNewPizza({ id: nextPizzaId++, name: "Quick Tomato Pizza", price: 12 });
+addNewPizza({
+    id: nextPizzaId++,
+    name: "Zucchini flower and taleggio pizza",
+    price: 11,
+});
 placeOrder("Zucchini flower and taleggio pizza");
-completeOrder(2);
+completeOrder(1);
 console.log("Menu ", menu);
-console.log("Cash in register ", cashInRegister);
-console.log("Order queue ", orderQueue);
+// console.log("Cash in register ", cashInRegister);
+// console.log("Order queue ", orderQueue);
