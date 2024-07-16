@@ -124,3 +124,12 @@ function fetchUserDetails(username: string): User {
   return user;
 }
 
+### why ` "use strict"; ` is imporant in js?
+Strict mode in JavaScript enforces stricter parsing and prevents the usage of certain JavaScript features that are considered error-prone like-- 
+
+- Undeclared Variables: Without strict mode, undeclared variables become global. With strict mode, they cause a ReferenceError.
+- Deleting Variables: Without strict mode, deleting a variable does nothing. With strict mode, it causes a SyntaxError.
+
+- Duplicate Parameter Names: Without strict mode, duplicate parameter names are allowed. With strict mode, they cause a SyntaxError.
+
+- Using "use strict"; helps catch common coding mistakes
