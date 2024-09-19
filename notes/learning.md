@@ -1,6 +1,8 @@
 # execute ts file
 whenever you write TypeScript, it will always be transpiled to JavaScript to be executable in environments like browsers or Node.js. it extends JavaScript by adding static types and other features.
 
+(run the commands in git bash terminal)
+
 tsc --init ----------->generates a tsconfig.json file with default settings. You can then modify it as needed.
 
 tsc       -------------->This will compile all .ts files included in the tsconfig.json configuration.   compile ts file into js file
@@ -133,3 +135,10 @@ Strict mode in JavaScript enforces stricter parsing and prevents the usage of ce
 - Duplicate Parameter Names: Without strict mode, duplicate parameter names are allowed. With strict mode, they cause a SyntaxError.
 
 - Using "use strict"; helps catch common coding mistakes
+
+### thumb rule for deciding when to add types in TypeScript!
+
+- For **function parameters** and **return types**, **always provide** a type.
+- For **object property assignments**, **you don’t need** to provide a type if TypeScript can infer it.
+- For **variables storing primitive types** (like `number`, `string`, `boolean`), TypeScript's **implicit typing** will figure it out, so **no need** to explicitly type them.
+- For **custom objects or complex types**, **explicitly provide** a type to ensure clarity.
