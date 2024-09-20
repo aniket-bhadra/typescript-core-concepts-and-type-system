@@ -142,3 +142,11 @@ Strict mode in JavaScript enforces stricter parsing and prevents the usage of ce
 - For **object property assignments**, **you don’t need** to provide a type if TypeScript can infer it.
 - For **variables storing primitive types** (like `number`, `string`, `boolean`), TypeScript's **implicit typing** will figure it out, so **no need** to explicitly type them.
 - For **custom objects or complex types**, **explicitly provide** a type to ensure clarity.
+
+### interface vs type
+
+Basically, **interface** is used to define object structures, while **type** can define unions, primitives, and arrays. We can also define arrays with **interface**, but it's generally better to use **type** for arrays. In **interface**, we can directly merge or extend other interfaces, while in **type**, we can achieve this with more complex syntax. So, it's best to use **type** for primitives, unions, and arrays, and **interface** for object structures, as it offers some extra features.
+
+
+
+

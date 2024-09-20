@@ -10,6 +10,7 @@ const menu = [
     { id: nextPizzaId++, name: "Cheeseburst", price: 8 },
 ];
 function addNewPizza(pizzaObj) {
+    pizzaObj.id = nextPizzaId++;
     menu.push(pizzaObj);
 }
 function placeOrder(pizzaName) {
@@ -53,16 +54,12 @@ function getPizzaDetail(pizzaIdentifier) {
         throw new TypeError(`parameter ${pizzaIdentifier} must be string or number`);
     }
 }
-console.log(getPizzaDetail(56));
-addNewPizza({ id: nextPizzaId++, name: "Bean and Capsicum Pizza", price: 12 });
-addNewPizza({ id: nextPizzaId++, name: "Quick Tomato Pizza", price: 12 });
-addNewPizza({
-    id: nextPizzaId++,
-    name: "Zucchini flower and taleggio pizza",
-    price: 11,
-});
-placeOrder("Zucchini flower and taleggio pizza");
-completeOrder(1);
+// console.log(getPizzaDetail(56));
+// addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
+// addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
+// addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
+// placeOrder("Zucchini flower and taleggio pizza");
+// completeOrder(1);
 console.log("Menu ", menu);
 // console.log("Cash in register ", cashInRegister);
 // console.log("Order queue ", orderQueue);

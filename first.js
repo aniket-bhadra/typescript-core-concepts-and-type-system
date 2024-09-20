@@ -2,99 +2,21 @@
 // manaully giving type
 let myName = "Bob";
 let dinner = "pizza";
-// helpful when creating objects
-// type Person = {
-//   name: string;
-//   age: number;
-//   isStudent: boolean;
-// };
-// let person1: Person = {
-//   name: "jon",
-//   age: 46,
-//   isStudent: false,
-// };
-// let person2: Person = {
-//   name: "jil",
-//   age: 56,
-//   isstudent: true,  //shows error
-// };
-//nested object types
-// type Person = {
-//   name: string;
-//   age: number;
-//   isStudent: boolean;
-//   address: {
-//     street: string;
-//     city: string;
-//     country: string;
-//   };
-// };
-//another way of defining nested object types
-// type Address = {
-//   street: string;
-//   city: string;
-//   country: string;
-// };
-// type Person = {
-//   name: string;
-//   age: number;
-//   isStudent: boolean;
-//   address: Address;
-// };
-// let person1: Person = {
-//   name: "jon",
-//   age: 46,
-//   isStudent: false,
-//   address: {
-//     street: "any street",
-//     city: "any city",
-//     country: "AUS",
-//   },
-// };
-// let person2: Person = {
-//   name: "jil",
-//   age: 56,
-//   isStudent: true,
-//   address: {
-//     street: "any street",
-//     city: "any city",
-//     country: "AUS",
-//   },
-// };
-//optional properties
-// type Address = {
-//   street: string;
-//   city: string;
-//   country: string;
-// };
-// type Person = {
-//   name: string;
-//   age: number;
-//   isStudent: boolean;
-//   address?: Address; //optional property
-// };
-// let person1: Person = {
-//   name: "jon",
-//   age: 46,
-//   isStudent: false,
-// };
-// let person2: Person = {
-//   name: "jil",
-//   age: 56,
-//   isStudent: true,
-//   address: {
-//     street: "any street",
-//     city: "any city",
-//     country: "AUS",
-//   },
-// };
-// //!!!!!!!!!!!!!!!!!!! optional properites inside an function parameter needs to learn
-// function displayInfo(person) {
-//   console.log(`${person.name} lives at ${person.address?.street}`); //!!!!!error
-// }
-// displayInfo(person1);
-//typing arrays
-let ages = [22, 55, 66];
+let person11 = {
+    name: "jon",
+    age: 46,
+    isStudent: false,
+};
+let person21 = {
+    name: "jil",
+    age: 56,
+    isStudent: true,
+    address: {
+        street: "any street",
+        city: "any city",
+        country: "AUS",
+    },
+};
 let person1 = {
     name: "jon",
     age: 46,
@@ -130,3 +52,31 @@ function addNewPizzas(pizzaObj) {
 let value = 5; //turns of typescript checking, if any time we want to temporarily get rid warning of Ts, then use it.but better not use it.if you have value where you dont know the type of it, use another Ts specfic type--unknown-------!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!needs to learn
 value = "jjj";
 value.toLowerCase();
+const choclate = {
+    id: 1,
+    name: "hungers",
+};
+console.log(choclate);
+const cake = {
+    id: 2,
+    name: "blueberry",
+};
+console.log(cake);
+const users2 = [
+    { id: 1, username: "jon_doe", roll: "member" },
+    { id: 2, username: "jane_smith", roll: "Admin" },
+    { id: 3, username: "alex_roy", roll: "contributer" },
+    { id: 4, username: "charlie_watson", roll: "member" },
+];
+function updateUsers(id, updates) {
+    const selectedUser = users2.find((user) => user.id === id);
+    if (!selectedUser) {
+        console.log("user not found");
+        return;
+    }
+    Object.assign(selectedUser, updates);
+}
+//example updates
+updateUsers(1, { username: "new_jon_doe" });
+updateUsers(4, { roll: "contributer" });
+// console.log(users2);

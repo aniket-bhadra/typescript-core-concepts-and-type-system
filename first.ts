@@ -13,7 +13,7 @@ let dinner: Food = "pizza";
 //   isStudent: boolean;
 // };
 
-// let person1: Person = {
+// let person1111 = {
 //   name: "jon",
 //   age: 46,
 //   isStudent: false,
@@ -72,35 +72,36 @@ let dinner: Food = "pizza";
 // };
 
 //optional properties
-// type Address = {
-//   street: string;
-//   city: string;
-//   country: string;
-// };
+type Address = {
+  street: string;
+  city: string;
+  country: string;
+};
 
-// type Person = {
-//   name: string;
-//   age: number;
-//   isStudent: boolean;
-//   address?: Address; //optional property
-// };
+type Person23 = {
+  name: string;
+  age: number;
+  isStudent: boolean;
+  address?: Address; //optional property
+};
 
-// let person1: Person = {
-//   name: "jon",
-//   age: 46,
-//   isStudent: false,
-// };
-// let person2: Person = {
-//   name: "jil",
-//   age: 56,
-//   isStudent: true,
-//   address: {
-//     street: "any street",
-//     city: "any city",
-//     country: "AUS",
-//   },
-// };
-// //!!!!!!!!!!!!!!!!!!! optional properites inside an function parameter needs to learn
+let person11: Person23 = {
+  name: "jon",
+  age: 46,
+  isStudent: false,
+};
+let person21: Person23 = {
+  name: "jil",
+  age: 56,
+  isStudent: true,
+  address: {
+    street: "any street",
+    city: "any city",
+    country: "AUS",
+  },
+};
+
+//!!!!!!!!!!!!!!!!!!! optional properites inside an function parameter needs to learn
 // function displayInfo(person) {
 //   console.log(`${person.name} lives at ${person.address?.street}`); //!!!!!error
 // }
@@ -108,7 +109,7 @@ let dinner: Food = "pizza";
 // displayInfo(person1);
 
 //typing arrays
-let ages: number[] = [22, 55, 66];
+// let ages: number[] = [22, 55, 66];
 // ages.push(true) //shows error
 
 //when we dealing with primitive data types or array of primitative data types, we dont need to manully give type, we let Ts do its job & we will get same benefits.
@@ -164,7 +165,7 @@ let people: Array<Person> = [person1, person2];
 //     );
 //     return selectedPizzaByName;
 //   } else {
-//Ts assumes inside here, the type will e number so the error is shwoing---
+//Ts assumes inside here, the type will be number so the error is shwoing---
 //     const selectedPizzaById = menu.find(
 //       (pizza) => pizza.id === pizzaIdentifier.toLocaleLowerCase() //error: toLocaleLowerCase() does not exist on type number
 //     );
@@ -204,3 +205,100 @@ function addNewPizzas(pizzaObj: Pizza): void {
 let value: any = 5; //turns of typescript checking, if any time we want to temporarily get rid warning of Ts, then use it.but better not use it.if you have value where you dont know the type of it, use another Ts specfic type--unknown-------!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!needs to learn
 value = "jjj";
 value.toLowerCase();
+
+// Explicit any: You explicitly tell TypeScript that you don't want type-checking for that variable, so it accepts it without error.
+// Implicit any: TypeScript sees a potential lack of type information and raises an error to encourage you to provide more specific types.
+
+// interface vs types
+
+type Product = {
+  id: number;
+  name: string;
+};
+
+const choclate: Product = {
+  id: 1,
+  name: "hungers",
+};
+
+console.log(choclate);
+
+type User222 = Product & {
+  hobby: string;
+};
+
+
+const user101: User222={
+  name: "sri",
+  id: 25,
+  hobby: "singging"
+}
+// --------------------------------------------
+interface Product2 {
+  id: number;
+  name: string;
+}
+
+// const cake: Product2 = {
+//   id: 2,
+//   name: "blueberry",
+// };
+
+// console.log(cake);
+
+// interface Product3 extends Product2 {
+//   price: number;
+// }
+
+// const burger: Product3 = {
+//   name: "burger",
+//   id: 3,
+//   price: 25,
+// };
+interface Product2 {
+  price: number;
+}
+
+// const burger: Product2 = {
+//   name: "burger",
+//   id: 3,
+//   price: 25,
+// };
+
+type User2 = {
+  id: number;
+  username: string;
+  roll: "member" | "contributer" | "Admin";
+};
+
+// type Updated = {
+//   id?: number;
+//   username?: string;
+//   roll?: "member" | "contributer" | "Admin";
+// };
+
+type Updated = Partial<User2>;
+
+const users2: User2[] = [
+  { id: 1, username: "jon_doe", roll: "member" },
+  { id: 2, username: "jane_smith", roll: "Admin" },
+  { id: 3, username: "alex_roy", roll: "contributer" },
+  { id: 4, username: "charlie_watson", roll: "member" },
+];
+
+function updateUsers(id: number, updates: Updated) {
+  const selectedUser = users2.find((user) => user.id === id);
+
+  if (!selectedUser) {
+    console.log("user not found");
+    return;
+  }
+
+  Object.assign(selectedUser, updates);
+}
+
+//example updates
+updateUsers(1, { username: "new_jon_doe" });
+updateUsers(4, { roll: "contributer" });
+
+// console.log(users2);

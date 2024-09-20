@@ -22,6 +22,7 @@ const menu: Pizza[] = [
 ];
 
 function addNewPizza(pizzaObj: Pizza): void {
+  pizzaObj.id = nextPizzaId++;
   menu.push(pizzaObj);
 }
 
@@ -73,18 +74,14 @@ function getPizzaDetail(pizzaIdentifier: string | number): Pizza | undefined {
   }
 }
 
-console.log(getPizzaDetail(56));
+// console.log(getPizzaDetail(56));
 
-addNewPizza({ id: nextPizzaId++, name: "Bean and Capsicum Pizza", price: 12 });
-addNewPizza({ id: nextPizzaId++, name: "Quick Tomato Pizza", price: 12 });
-addNewPizza({
-  id: nextPizzaId++,
-  name: "Zucchini flower and taleggio pizza",
-  price: 11,
-});
+// addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
+// addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
+// addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
 
-placeOrder("Zucchini flower and taleggio pizza");
-completeOrder(1);
+// placeOrder("Zucchini flower and taleggio pizza");
+// completeOrder(1);
 
 console.log("Menu ", menu);
 // console.log("Cash in register ", cashInRegister);
