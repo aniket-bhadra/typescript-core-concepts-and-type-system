@@ -214,6 +214,7 @@ const omittedUser: Omit<User, 'age'> = { id: 1, name: 'John' };  // 'age' is omi
 console.log(omittedUser);  // Output: { id: 1, name: 'John' }
 ```
 
+
 5. **Record<Keys, Type>**  
    
 Record<Keys, Type> takes a set of keys (usually from a union type) and creates an object where each key can store a value of the specified type. So, it defines an object structure with the same keys, and the values for those keys are all of the type you specified.
@@ -248,7 +249,36 @@ console.log(user);  // Output: { id: 1, name: 'John' }
 ```
 
 
+#### Make specific properties optional/required
+interface User {
+  id: number;
+  name: string;
+  age: number;
+}
 
+// Make 'name' optional, keep 'id' and 'age' required
+type OptionalNameUser = Partial<Pick<User, 'name'>> & { id: number; age: number };
+
+const user: OptionalNameUser = { id: 1, age: 25 };  // name is now optional
+
+Why you need the other properties (id, age):
+Partial<Pick<User, 'name'>> makes name optional, but it only includes name, not id or age. By adding { id: number; age: number }, we ensure the rest of the properties stay required. Without this, OptionalNameUser would only include name and ignore id and age.
+
+Alternatively,
+type OptionalNameUser = Partial<Pick<User, 'name'>> & Omit<User, 'name'>;
+// This keeps 'name' optional and ensures 'id' and 'age' are included and required.
+
+similary to make specific property requied--
+interface User {
+  id: number;
+  name?: string;
+  age?: number;
+}
+
+type RequiredNameUser = Required<Pick<User, 'name'>> & Omit<User, 'name'>;
+// Now 'name' is required, but 'id' and 'age' remain as they were
+
+const user: RequiredNameUser = { id: 1, name: 'John' };  // Valid, name is required now
 
 
 
