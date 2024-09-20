@@ -148,5 +148,107 @@ Strict mode in JavaScript enforces stricter parsing and prevents the usage of ce
 Basically, **interface** is used to define object structures, while **type** can define unions, primitives, and arrays. We can also define arrays with **interface**, but it's generally better to use **type** for arrays. In **interface**, we can directly merge or extend other interfaces, while in **type**, we can achieve this with more complex syntax. So, it's best to use **type** for primitives, unions, and arrays, and **interface** for object structures, as it offers some extra features.
 
 
+### Utility types 
+like a function, they take other types in as a parameter & return a new type with some changes made to it. 
+ex- Partial<Type>
+  this modifies the type you pass in & turns all the properties into optional properties & retuns the new type.
+
+  Here are a few more--
+
+1. **Required<Type>**  
+   This modifies the type you pass in and makes all the properties required and returns the new type.
+  ```ts
+  interface User {
+  id?: number;
+  name?: string;
+  age?: number;
+}
+
+const newUser: Required<User> = { id: 1, name: 'Jane', age: 25 };  // All properties must be provided
+
+console.log(newUser);  // Output: { id: 1, name: 'Jane', age: 25 }
+
+2. **Readonly<Type>**  
+   This modifies the type you pass in and turns all the properties into read-only properties, meaning they cannot be reassigned after initialization, and returns the new type.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+}
+
+const readonlyUser: Readonly<User> = { id: 1, name: 'John' };
+// readonlyUser.name = 'Jane';  // Error: Cannot assign to 'name' because it's a read-only property
+
+console.log(readonlyUser);  // Output: { id: 1, name: 'John' }
+```
+
+3. **Pick<Type, Keys>**  
+   This creates a new type by picking a subset of properties (specified by `Keys`) from the original type you pass in and returns the new type.
+```typescript
+interface User {
+  id: number;
+  name: string;
+  age: number;
+}
+
+const pickedUser: Pick<User, 'id' | 'name'> = { id: 1, name: 'John' };  // Only 'id' and 'name' are included
+
+console.log(pickedUser);  // Output: { id: 1, name: 'John' }
+```
+
+
+4. **Omit<Type, Keys>**  
+   This creates a new type by omitting a subset of properties (specified by `Keys`) from the original type you pass in and returns the new type.
+
+
+   ```typescript
+  interface User {
+  id: number;
+  name: string;
+  age: number;
+}
+
+const omittedUser: Omit<User, 'age'> = { id: 1, name: 'John' };  // 'age' is omitted
+
+console.log(omittedUser);  // Output: { id: 1, name: 'John' }
+```
+
+5. **Record<Keys, Type>**  
+   
+Record<Keys, Type> takes a set of keys (usually from a union type) and creates an object where each key can store a value of the specified type. So, it defines an object structure with the same keys, and the values for those keys are all of the type you specified.
+
+```typescript
+  type Roles = 'admin' | 'user' | 'guest';
+
+  const rolePermissions: Record<Roles, string[]> = {
+  admin: ['create', 'read', 'update', 'delete'],
+  user: ['read', 'update'],
+  guest: ['read']
+};
+
+  console.log(rolePermissions);  
+// Output: { admin: ['create', 'read', 'update', 'delete'], user: ['read', 'update'], guest: ['read'] }
+```
+
+
+6. **ReturnType<Type>**  
+   `ReturnType<Type>` takes the return value of a specified function and creates a new type based on that. So, when you write `type UserReturnType = ReturnType<typeof getUser>;`, it means that `UserReturnType` will be the same type as whatever `getUser` returns. You can then use `UserReturnType` to define other variables that match that returned type.
+
+```typescript
+function getUser() {
+  return { id: 1, name: 'John' };
+}
+
+type UserReturnType = ReturnType<typeof getUser>;
+
+const user: UserReturnType = { id: 1, name: 'John' };
+
+console.log(user);  // Output: { id: 1, name: 'John' }
+```
+
+
+
+
 
 
