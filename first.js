@@ -31,9 +31,9 @@ let person2 = {
 //!!!!!! learned later----------> another syntax for same purpose--
 let people = [person1, person2];
 const users = [
-    { username: "jon_doe", roll: "member" },
-    { username: "bob_watson", roll: "admin" },
-    { username: "angle_roy", roll: "guest" },
+    { username: "jon_doe", role: "member" },
+    { username: "bob_watson", role: "admin" },
+    { username: "angle_roy", role: "guest" },
 ];
 //// function return types
 function fetchUserDetails(username) {
@@ -57,16 +57,17 @@ const choclate = {
     name: "hungers",
 };
 console.log(choclate);
-const cake = {
-    id: 2,
-    name: "blueberry",
+const user101 = {
+    name: "sri",
+    id: 25,
+    hobby: "singging",
 };
-console.log(cake);
+let nextUserId = 1;
 const users2 = [
-    { id: 1, username: "jon_doe", roll: "member" },
-    { id: 2, username: "jane_smith", roll: "Admin" },
-    { id: 3, username: "alex_roy", roll: "contributer" },
-    { id: 4, username: "charlie_watson", roll: "member" },
+    { id: nextUserId++, username: "jon_doe", role: "member" },
+    { id: nextUserId++, username: "jane_smith", role: "Admin" },
+    { id: nextUserId++, username: "alex_roy", role: "contributer" },
+    { id: nextUserId++, username: "charlie_watson", role: "member" },
 ];
 function updateUsers(id, updates) {
     const selectedUser = users2.find((user) => user.id === id);
@@ -77,6 +78,16 @@ function updateUsers(id, updates) {
     Object.assign(selectedUser, updates);
 }
 //example updates
-updateUsers(1, { username: "new_jon_doe" });
-updateUsers(4, { roll: "contributer" });
-// console.log(users2);
+// updateUsers(1, { username: "new_jon_doe" });
+// updateUsers(4, { role: "contributer" });
+function addNewUser(newUser) {
+    const user102 = Object.assign({ id: nextUserId++ }, newUser);
+    users2.push(user102);
+    return user102;
+}
+addNewUser({
+    username: "joe_roy",
+    role: "member",
+});
+console.log(users2);
+///in case of utilty types,if you use it only once then put it inside paremete directly, if used multple types best to create another type and stroes it.

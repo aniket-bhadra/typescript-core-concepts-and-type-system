@@ -145,12 +145,12 @@ let people: Array<Person> = [person1, person2];
 
 // type Customer = {
 //   name: string;
-//   roll: "user" | "seller";
+//   role: "user" | "seller";
 // };
 
 // const customer1:Customer = {
 //   name: "ari",
-//   roll: "buyer" //shows error, can be assigned only values from that list.
+//   role: "buyer" //shows error, can be assigned only values from that list.
 
 // }
 
@@ -178,13 +178,13 @@ type UserRoles = "admin" | "member" | "guest";
 
 type User = {
   username: string;
-  roll: UserRoles;
+  role: UserRoles;
 };
 
 const users: User[] = [
-  { username: "jon_doe", roll: "member" },
-  { username: "bob_watson", roll: "admin" },
-  { username: "angle_roy", roll: "guest" },
+  { username: "jon_doe", role: "member" },
+  { username: "bob_watson", role: "admin" },
+  { username: "angle_roy", role: "guest" },
 ];
 
 //// function return types
@@ -227,12 +227,11 @@ type User222 = Product & {
   hobby: string;
 };
 
-
-const user101: User222={
+const user101: User222 = {
   name: "sri",
   id: 25,
-  hobby: "singging"
-}
+  hobby: "singging",
+};
 // --------------------------------------------
 interface Product2 {
   id: number;
@@ -268,22 +267,18 @@ interface Product2 {
 type User2 = {
   id: number;
   username: string;
-  roll: "member" | "contributer" | "Admin";
+  role: "member" | "contributer" | "Admin";
 };
-
-// type Updated = {
-//   id?: number;
-//   username?: string;
-//   roll?: "member" | "contributer" | "Admin";
-// };
 
 type Updated = Partial<User2>;
 
+let nextUserId = 1;
+
 const users2: User2[] = [
-  { id: 1, username: "jon_doe", roll: "member" },
-  { id: 2, username: "jane_smith", roll: "Admin" },
-  { id: 3, username: "alex_roy", roll: "contributer" },
-  { id: 4, username: "charlie_watson", roll: "member" },
+  { id: nextUserId++, username: "jon_doe", role: "member" },
+  { id: nextUserId++, username: "jane_smith", role: "Admin" },
+  { id: nextUserId++, username: "alex_roy", role: "contributer" },
+  { id: nextUserId++, username: "charlie_watson", role: "member" },
 ];
 
 function updateUsers(id: number, updates: Updated) {
@@ -298,7 +293,24 @@ function updateUsers(id: number, updates: Updated) {
 }
 
 //example updates
-updateUsers(1, { username: "new_jon_doe" });
-updateUsers(4, { roll: "contributer" });
+// updateUsers(1, { username: "new_jon_doe" });
+// updateUsers(4, { role: "contributer" });
 
-// console.log(users2);
+function addNewUser(newUser: Omit<User2, "id">): User2 {
+  const user102: User2 = {
+    id: nextUserId++,
+    ...newUser,
+  };
+
+  users2.push(user102);
+  return user102;
+}
+
+addNewUser({
+  username: "joe_roy",
+  role: "member",
+});
+
+console.log(users2);
+
+///in case of utilty types,if you use it only once then put it inside paremete directly, if used multple types best to create another type and stroes it.

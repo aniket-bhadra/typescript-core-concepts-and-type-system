@@ -21,9 +21,13 @@ const menu: Pizza[] = [
   { id: nextPizzaId++, name: "Cheeseburst", price: 8 },
 ];
 
-function addNewPizza(pizzaObj: Pizza): void {
-  pizzaObj.id = nextPizzaId++;
-  menu.push(pizzaObj);
+function addNewPizza(pizzaObj: Omit<Pizza, "id">): Pizza {
+  const newPizzaObj = {
+    id: nextPizzaId++,
+    ...pizzaObj,
+  };
+  menu.push(newPizzaObj);
+  return newPizzaObj;
 }
 
 function placeOrder(pizzaName: string): Order | undefined {
@@ -76,9 +80,9 @@ function getPizzaDetail(pizzaIdentifier: string | number): Pizza | undefined {
 
 // console.log(getPizzaDetail(56));
 
-// addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
-// addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
-// addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
+addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
+addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
+addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
 
 // placeOrder("Zucchini flower and taleggio pizza");
 // completeOrder(1);
