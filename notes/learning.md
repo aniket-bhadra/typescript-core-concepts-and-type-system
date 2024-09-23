@@ -281,4 +281,38 @@ type RequiredNameUser = Required<Pick<User, 'name'>> & Omit<User, 'name'>;
 const user: RequiredNameUser = { id: 1, name: 'John' };  // Valid, name is required now
 
 
+### TypeScript throw an error for implicit any, but not for implicit any in the function's return type why?
+
+When you give a type to the function parameter TypeScript automatically figures out the return type. If the function takes an array of strings, TypeScript assumes the return type is `string`. If the function parameter is a normal string, then the return type is also `string`. If the function parameter is `any`, then TypeScript assumes the return type is also `any`. So this time, implicit `any` in the function return type will not throw an error, since TypeScript figures out the return type from the parameter type, and the parameter type is already `any`. That’s why there is no error.
+
+
+### generics, generics vs Utiltiy type
+Generics are type placeholders that allow you to write code without specifying the exact type every time. Whatever type is passed into the generic becomes the type for that instance, and TypeScript ensures that only that type is used from then on. If any other type is passed into that parameter, it will result in an error because the parameter has now become that specific type.  
+Utility types, on the other hand, are built-in helpers that modify existing types and return new types. Generics act as placeholders, and whatever you pass becomes the type, while utility types transform existing ones.
+
+If you use generics, you can't reassign the parameter because TypeScript doesn't know the exact type being passed. If you specify the type (e.g., `number`), TypeScript allows you to reassign numbers. But with generics, since the type is unknown, reassignment isn't allowed, even inside an `if` block that checks the type.
+
+In generics, if you perform operations, make sure they work for all types, like returning a value or accessing the last item of an array. If you need type-specific operations (e.g., adding 25 or accessing `.length`), wrap the parameter in an `if` block, like this:
+
+```ts
+if (typeof value === "string") {
+  return value.length;
+}
+```
+
+However, even with an `if` block, reassignment is still not allowed. If the parameter is an array (e.g., `T[]`), you can perform `push` or `pop` with the right constraints (e.g., `extends any[]`), but make sure the object structure matches the array’s object structure. Still, reassignment won't be allowed.
+
+For specific types like `Student[]` or `string[]`, it's simpler to pass them directly as the parameter type instead of using generics extending those. Generics are helpful when you need the function to handle many types, not just one.
+
+**Key point:** Use generics when the parameter is used for simple tasks like returning a value, accessing a property, or retrieving the last item. Don't use generics if a parameter requires complex operations like array manipulations or reassignment.
+
+
+#### summary
+
+- **Generics**: A generic variable cannot be reassigned, even within `if` blocks.
+- **Simple Operations**: Only perform operations with generics that work for all types (e.g., returning the last item). For type-specific operations (like `.length` for strings), wrap them inside an `if` block to check the type.
+- **Complex Operations**: For complex tasks like array manipulations (`push`, `pop`), it's better to use a specific type instead of generics.
+- **When to Use Generics**: Use generics when you don’t know the exact type and only need to perform simple operations.
+
+
 

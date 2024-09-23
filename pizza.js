@@ -12,6 +12,7 @@ const menu = [
 function addNewPizza(pizzaObj) {
     const newPizzaObj = Object.assign({ id: nextPizzaId++ }, pizzaObj);
     menu.push(newPizzaObj);
+    return newPizzaObj;
 }
 function placeOrder(pizzaName) {
     const selectedPizza = menu.find((pizza) => pizza.name === pizzaName);

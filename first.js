@@ -90,4 +90,3 @@ addNewUser({
     role: "member",
 });
 console.log(users2);
-///in case of utilty types,if you use it only once then put it inside paremete directly, if used multple types best to create another type and stroes it.
