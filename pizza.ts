@@ -80,9 +80,9 @@ function getPizzaDetail(pizzaIdentifier: string | number): Pizza | undefined {
 
 // console.log(getPizzaDetail(56));
 
-addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
-addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
-addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
+// addNewPizza({ name: "Bean and Capsicum Pizza", price: 12 });
+// addNewPizza({ name: "Quick Tomato Pizza", price: 12 });
+// addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
 
 // placeOrder("Zucchini flower and taleggio pizza");
 // completeOrder(1);
@@ -90,3 +90,19 @@ addNewPizza({ name: "Zucchini flower and taleggio pizza", price: 11 });
 console.log("Menu ", menu);
 // console.log("Cash in register ", cashInRegister);
 // console.log("Order queue ", orderQueue);
+
+function addToArray<T>(array: T[], item: T): T[] {
+  array.push(item);
+  return array;
+}
+
+addToArray(menu, {
+  id: nextPizzaId++,
+  name: "corn cheese pasta pizza",
+  price: 19,
+});
+addToArray<Order>(orderQueue, {
+  id: nextOrderId++,
+  pizza: menu[2],
+  status: "completed",
+});

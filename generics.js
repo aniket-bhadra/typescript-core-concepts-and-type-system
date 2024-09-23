@@ -10,9 +10,14 @@ const students = [
     { name: "alice", age: 32 },
     { name: "robinson", age: 25 },
 ];
-function getLastItem(array) {
-    return array[array.length - 1];
+function getLastItem(value) {
+    value.push(value[0]);
+    return value;
 }
-// console.log(getLastItem(gameScores));
+console.log(getLastItem(gameScores));
 console.log(getLastItem(favoriteThings));
-// console.log(getLastItem(students));
+console.log(getLastItem(students));
+// getLastItem("arijit")
+// getLastItem(25);
+// getLastItem(true)
+// 
