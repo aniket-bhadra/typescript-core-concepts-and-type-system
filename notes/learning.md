@@ -363,3 +363,11 @@ function processValue<T>(value: T) {
 // Using the function with a string
 processValue("hello"); // Output: "HELLO"
 
+
+### accessing DOM with Ts vs react
+In general TypeScript, when manipulating the DOM, you can assign a variable the type of an HTML element (like `HTMLInputElement` or `HTMLDivElement`) along with `null` if the element isn’t found. To access properties like `value` from an element, you may need to use type assertions (using `as`) to ensure TypeScript knows the specific type.
+
+
+In React with TypeScript, you can use `useRef` to get a reference to a DOM element easily. For example, you can create a reference with `const inputRef = useRef<HTMLInputElement>(null);` and access the element with `inputRef.current`. You can call methods like `inputRef.current?.blur()` directly without extra type checks.
+
+For event handlers in React, you simply define the event type, like `(e: React.FocusEvent<HTMLInputElement>)` or `(e: React.FormEvent)`, and you can directly access properties like `e.target.value` or use `e.preventDefault()`. React automatically manages the target property for you, making it easier than manually accessing the DOM elements in standard TypeScript. In standard TypeScript, when attaching event listeners, you need to use assertions to narrow down the general type of the event to the specific type of element, allowing you to safely access properties like `e.target.value`.
