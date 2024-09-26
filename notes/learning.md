@@ -323,3 +323,43 @@ If you don’t specify the type, TypeScript infers it from the provided argument
 
 ### any vs unknown
 Both `any` and `unknown` allow assigning any type of value after the first assignment. However, with `unknown`, you can't access properties or methods (like `.length` or `.toString()`) without first checking the type. With `any`, you can access them directly, but it might cause runtime errors if the value isn't the expected type.
+
+### Type assertion
+- We can assert with `as`:
+  - Between all types to `any`/`unknown`.
+  - From `any`/`unknown` to all types.
+  - However, asserting from `string` to `number` is not allowed.
+- If a method can return multiple types (e.g., `HTMLInputElement | null`):
+  - We can assert one type to inform TypeScript about the expected return value, such as `document.querySelector(".foo") as HTMLInputElement`.
+- Type assertions can also be used to narrow generic types to specific types.
+
+//  - From `any`/`unknown` to all types.
+let names:any = "jon"
+console.log((names as any).length)
+
+// - Between all types to `any`/`unknown`.
+let age:number=25;
+console.log((age as any).length)
+
+//Type assertions can also be used to narrow generic types to specific types.
+const someElement = document.querySelector(".foo");
+someElement?.addEventListener("blur", (e) => {
+
+  const target = e.target as HTMLInputElement | null;
+  console.log(target?.value);  // Now 'value' exists on HTMLInputElement
+});
+
+EventTarget is too generic to know that value exists.
+
+To fix this, you need to narrow the type of e.target to a more specific type, such as HTMLInputElement, which does have a value property.
+
+//for nomral Ts--
+function processValue<T>(value: T) {
+  // Using a type assertion to treat 'value' as a string
+  const strValue = value as string;  
+  console.log(strValue.toUpperCase()); // Now it's safe to call string methods
+}
+
+// Using the function with a string
+processValue("hello"); // Output: "HELLO"
+
