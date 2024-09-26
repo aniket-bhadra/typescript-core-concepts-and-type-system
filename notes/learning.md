@@ -319,3 +319,7 @@ function modifyValue<T>(value: T): T {
 
 
 If you don’t specify the type, TypeScript infers it from the provided argument, which can be convenient but may reduce clarity in complex scenarios. Therefore, explicitly putting the type in a generic function call increases readability, enhances type safety, and provides explicit control over the expected type.
+
+
+### any vs unknown
+Both `any` and `unknown` allow assigning any type of value after the first assignment. However, with `unknown`, you can't access properties or methods (like `.length` or `.toString()`) without first checking the type. With `any`, you can access them directly, but it might cause runtime errors if the value isn't the expected type.
