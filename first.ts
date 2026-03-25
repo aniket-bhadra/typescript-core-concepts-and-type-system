@@ -5,20 +5,43 @@ let myName: string = "Bob";
 type Food = string;
 let dinner: Food = "pizza";
 
+//tuple type
+//contains fixed amount value & types that defined during declaration
+let roles: [number, string];
+roles = [25, "jon"];
+//we can define types with type keyword, interface and this way directly as well
+type my = [number, string];
+let newA: my = [2, "s"];
+
+// a tuple type in TypeScript is a fixed-length array where each element has a specific type.
+
+type MyTuple = [number, string];  
+let newA1: MyTuple = [2, "s"]; // ✅ Valid  
+let newB1: MyTuple = ["s", 2]; // ❌ Error (wrong order)  
+
+// Unlike regular arrays, tuples enforce both type and order of elements.
+
+
+// function testing(): never {
+//   console.log("Ss");
+// }
+
+let gammer: unknown = "something";
+
 // helpful when creating objects
 
-// type Person = {
-//   name: string;
-//   age: number;
-//   isStudent: boolean;
-// };
+type Person12 = {
+  name: string;
+  age: number;
+  isStudent: boolean;
+};
 
 // let person1111 = {
 //   name: "jon",
 //   age: 46,
 //   isStudent: false,
 // };
-// let person2: Person = {
+// let person2: Person12 = {
 //   name: "jil",
 //   age: 56,
 //   isstudent: true,  //shows error
@@ -102,9 +125,9 @@ let person21: Person23 = {
 };
 
 //!!!!!!!!!!!!!!!!!!! optional properites inside an function parameter needs to learn
-// function displayInfo(person) {
-//   console.log(`${person.name} lives at ${person.address?.street}`); //!!!!!error
-// }
+function displayInfo(person: Person23) {
+  console.log(`${person.name} lives at ${person.address?.street}`);
+}
 
 // displayInfo(person1);
 
@@ -165,9 +188,8 @@ let people: Array<Person> = [person1, person2];
 //     );
 //     return selectedPizzaByName;
 //   } else {
-//Ts assumes inside here, the type will be number so the error is shwoing---
 //     const selectedPizzaById = menu.find(
-//       (pizza) => pizza.id === pizzaIdentifier.toLocaleLowerCase() //error: toLocaleLowerCase() does not exist on type number
+//       (pizza) => pizza.id === pizzaIdentifier
 //     );
 
 //     return selectedPizzaById;
@@ -196,18 +218,23 @@ function fetchUserDetails(username: string): User {
 //Ts-specfic types:
 //void
 
+// Pizza type definition
+type Pizza = {
+  id: number;
+  name: string;
+};
+
+const menu: Pizza[] = [];
+
 // In TypeScript, a function with a void return type can return undefined or have no return statement.
 function addNewPizzas(pizzaObj: Pizza): void {
   menu.push(pizzaObj);
 }
 
 //any
-let value: any = 5; //turns of typescript checking, if any time we want to temporarily get rid warning of Ts, then use it.but better not use it.if you have value where you dont know the type of it, use another Ts specfic type--unknown-------!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!needs to learn
+let value: any = 5;
 value = "jjj";
 value.toLowerCase();
-
-// Explicit any: You explicitly tell TypeScript that you don't want type-checking for that variable, so it accepts it without error.
-// Implicit any: TypeScript sees a potential lack of type information and raises an error to encourage you to provide more specific types.
 
 // interface vs types
 
@@ -238,31 +265,9 @@ interface Product2 {
   name: string;
 }
 
-// const cake: Product2 = {
-//   id: 2,
-//   name: "blueberry",
-// };
-
-// console.log(cake);
-
-// interface Product3 extends Product2 {
-//   price: number;
-// }
-
-// const burger: Product3 = {
-//   name: "burger",
-//   id: 3,
-//   price: 25,
-// };
 interface Product2 {
   price: number;
 }
-
-// const burger: Product2 = {
-//   name: "burger",
-//   id: 3,
-//   price: 25,
-// };
 
 type User2 = {
   id: number;

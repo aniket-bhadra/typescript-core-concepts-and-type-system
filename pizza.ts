@@ -9,6 +9,7 @@ type Order = {
   pizza: Pizza;
   status: "ordered" | "completed";
 };
+
 let cashInRegister = 100;
 const orderQueue: Order[] = [];
 let nextOrderId: number = 1;
@@ -16,13 +17,13 @@ let nextPizzaId: number = 1;
 
 const menu: Pizza[] = [
   { id: nextPizzaId++, name: "Margherita", price: 8 },
-  { id: nextPizzaId++, name: "Pepproni", price: 8 },
+  { id: nextPizzaId++, name: "Pepperoni", price: 8 }, // fixed spelling
   { id: nextPizzaId++, name: "Veggie", price: 8 },
   { id: nextPizzaId++, name: "Cheeseburst", price: 8 },
 ];
 
 function addNewPizza(pizzaObj: Omit<Pizza, "id">): Pizza {
-  const newPizzaObj = {
+  const newPizzaObj: Pizza = {
     id: nextPizzaId++,
     ...pizzaObj,
   };
@@ -33,21 +34,25 @@ function addNewPizza(pizzaObj: Omit<Pizza, "id">): Pizza {
 function placeOrder(pizzaName: string): Order | undefined {
   const selectedPizza = menu.find((pizza) => pizza.name === pizzaName);
   if (!selectedPizza) {
-    return;
+    return undefined; // explicit
   }
+
   cashInRegister += selectedPizza.price;
+
   const newOrder: Order = {
     id: nextOrderId++,
     pizza: selectedPizza,
     status: "ordered",
   };
+
   orderQueue.push(newOrder);
   return newOrder;
 }
 
 function completeOrder(orderId: number): Order | undefined {
   const order = orderQueue.find((order) => order.id === orderId);
-  if (!order) return;
+  if (!order) return undefined;
+
   order.status = "completed";
   return order;
 }
@@ -56,25 +61,20 @@ function getPizzaDetail(pizzaIdentifier: string | number): Pizza | undefined {
   if (typeof pizzaIdentifier === "string") {
     const selectedPizzaByName = menu.find(
       (pizza) =>
-        pizza.name.toLocaleLowerCase() === pizzaIdentifier.toLocaleLowerCase()
+        pizza.name.toLowerCase() === pizzaIdentifier.toLowerCase()
     );
+
     if (!selectedPizzaByName) {
-      // throw new Error(`piza nam not fun`);
-      return;
+      return undefined;
     }
+
     return selectedPizzaByName;
-  } else if (typeof pizzaIdentifier === "number") {
+  } else {
     const selectedPizzaById = menu.find(
       (pizza) => pizza.id === pizzaIdentifier
     );
-    // if (!selectedPizzaById) {
-    //   throw new Error(`piza nam not fun`);
-    // }
+
     return selectedPizzaById;
-  } else {
-    throw new TypeError(
-      `parameter ${pizzaIdentifier} must be string or number`
-    );
   }
 }
 
@@ -101,6 +101,7 @@ addToArray(menu, {
   name: "corn cheese pasta pizza",
   price: 19,
 });
+
 addToArray<Order>(orderQueue, {
   id: nextOrderId++,
   pizza: menu[2],

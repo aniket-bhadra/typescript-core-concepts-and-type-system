@@ -9,69 +9,69 @@ const students = [
   { name: "alice", age: 32 },
   { name: "robinson", age: 25 },
 ];
+
 type Students = { name: string; age: number };
+
 // function getLastItem22<TypePlaceholder>(
-//   value: TypePlaceholder
+//   value: TypePlaceholder[]
 // ) {
 //   const newObject1: Students = {
 //     name: "riya",
 //     age: 27,
 //   };
 
-//     // If the first item is a student-like object, push new student
-//     value.push(newObject1);
+//   // If it's an array of Students, push new student
+//   // value.push(newObject1);
 
 //   return value;
 // }
 
-console.log(getLastItem(gameScores));
-console.log(getLastItem(favoriteThings));
-console.log(getLastItem(students));
+// console.log(getLastItem(gameScores));
+// console.log(getLastItem(favoriteThings));
+// console.log(getLastItem(students));
 // getLastItem("arijit")
 // getLastItem(25);
 // getLastItem(true)
 
-function opeartion<T>(value: T) {
-  if (value === "string") {
-    return value.length;
-  }else if (value === "number") {
-    return value+25;
-  }
-}
+// function opeartion<T>(value: T) {
+//   if (typeof value === "string") {
+//     return value.length;
+//   } else if (typeof value === "number") {
+//     return value + 25;
+//   }
+// }
 
-function modifyValue<T>(value: T, item:any): T {
-  // Trying to reassign value to a different type (this will throw an error)
+function modifyValue<T>(value: T, item: T): T {
+  // safe: item must be same type as T
   if (typeof value === "string") {
-    value = item;  // Error: Type 'number' is not assignable to type 'T'
+    value = item;
   }
   return value;
 }
-
 
 function addToArray222<T>(value: T): T {
-  // array.push(item);
   return value;
 }
-addToArray222("jon")
 
-addToArray222( {
+addToArray222("jon");
+
+addToArray222({
   id: nextPizzaId++,
   name: "corn cheese pasta pizza",
   price: 19,
-  nlaj: "jo"
+  nlaj: "jo",
 });
-addToArray222( {
+
+addToArray222({
   id: nextOrderId++,
   pizza: menu[2],
   status: "ordered",
 });
 
-
-function resetArray<T>(arr: T[], item:any): T[] {
-  // Reassigning `arr` with an empty array of the same generic type `T[]`
-  arr.push(item) // No error because the new array is of the same type
+function resetArray<T>(arr: T[], item: T): T[] {
+  arr.push(item);
   return arr;
 }
 
 const numbers = resetArray([1, 2, 3], 25);
-console.log(numbers);  // Output: []
+console.log(numbers); // Output: [1, 2, 3, 25]

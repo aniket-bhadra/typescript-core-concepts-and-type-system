@@ -2,6 +2,18 @@
 // manaully giving type
 let myName = "Bob";
 let dinner = "pizza";
+//tuple type
+//contains fixed amount value & types that defined during declaration
+let roles;
+roles = [25, "jon"];
+let newA = [2, "s"];
+let newA1 = [2, "s"]; // ✅ Valid  
+let newB1 = ["s", 2]; // ❌ Error (wrong order)  
+// Unlike regular arrays, tuples enforce both type and order of elements.
+// function testing(): never {
+//   console.log("Ss");
+// }
+let gammer = "something";
 let person11 = {
     name: "jon",
     age: 46,

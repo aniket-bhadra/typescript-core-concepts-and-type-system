@@ -76,6 +76,5 @@ addToArray(menu, {
 addToArray(orderQueue, {
     id: nextOrderId++,
     pizza: menu[2],
-    status: "ordered",
+    status: "completed",
 });
-// addToArray("something", "somthing");
