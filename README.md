@@ -1,5 +1,7 @@
 # TypeScript Notes
 
+
+
 ## Table of Contents
 
 1. [Executing a TypeScript File](#executing-a-typescript-file)
