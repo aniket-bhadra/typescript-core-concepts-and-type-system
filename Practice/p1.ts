@@ -151,4 +151,78 @@ const user01: nested = {
 
 user01.age = 44;
 user01.name = "rohit";
-user01.id=55
+// user01.id=55  ->error
+
+// function testing(value: string) {
+//   const a = {
+//     name: "robin",
+//     b:{
+//       age:55
+//     }
+//   };
+//   return a;
+// }
+
+function products<T>(values: T): T {
+  // const a = values[0];
+  // const c = values.length;
+  // const d= a+c
+  const a = values;
+  return values;
+}
+
+const list = ["hello", "hi", "robin"];
+
+const list2 = [22, 55, 66];
+// products(list);
+
+// products(list2)
+
+products("hello");
+
+interface cricketer {
+  name: string;
+  role: string;
+  age: number;
+}
+
+function getInfo<T extends keyof cricketer>(key: T): string | number {
+  const pl1: cricketer = {
+    name: "surya",
+    role: "batter",
+    age: 35,
+  };
+  return pl1[key];
+}
+
+console.log(getInfo("age"));
+
+interface newUser {
+  name: string;
+  age: number;
+}
+
+const user256: Partial<newUser> = {};
+
+function getValue<T>(value: unknown): T {
+  return value as T;
+}
+
+interface User {
+  name: string;
+  age: number;
+}
+
+const cache: Record<string, unknown> = {
+  user: { name: "rohit", age: 35 },
+  token: "abc123",
+};
+
+function getFromCache<T>(key: string): T {
+  return cache[key] as T;
+}
+
+const user = getFromCache<User>("user"); // User
+const token = getFromCache<string>("token"); // string
+
+// getFromCache<User>("user") — here <User> is not the type for the argument we pass. This type tells the generic that this function's generic type is User. Now, if that generic is used in a parameter, then that dictates the parameter type (and the argument must match it). If the generic is not in the parameter and only in the return, then it dictates the return type. In short, this <User> or <string> syntax while calling a function dictates that function's generic type, not the argument.
